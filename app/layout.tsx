@@ -57,11 +57,17 @@ export const metadata: Metadata = {
   creator: 'PDFTara',
   publisher: 'PDFTara',
   alternates: {
-    canonical: 'https://www.happynewyear.pdftara.com/',
+    canonical: 'https://www.happynewyear.pdftara.com/en',
     languages: {
-      'en-IN': 'https://www.happynewyear.pdftara.com/',
-      'hi-IN': 'https://www.happynewyear.pdftara.com/?lang=hi',
+      en: 'https://www.happynewyear.pdftara.com/en',
+      hi: 'https://www.happynewyear.pdftara.com/hi',
+      'x-default': 'https://www.happynewyear.pdftara.com/en',
     },
+  },
+  icons: {
+    icon: [{ url: '/icon', type: 'image/png', sizes: '48x48' }],
+    shortcut: ['/icon'],
+    apple: [{ url: '/apple-icon', type: 'image/png', sizes: '180x180' }],
   },
   robots: {
     index: true,

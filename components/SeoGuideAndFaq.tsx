@@ -7,7 +7,7 @@ import { useLanguage } from '@/components/LanguageProvider';
 import { FAQ_ITEMS } from '@/lib/i18n';
 
 export function SeoGuideAndFaq() {
-  const { lang, t } = useLanguage();
+  const { lang, t, localizeHref } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -34,7 +34,7 @@ export function SeoGuideAndFaq() {
               {t.seoGuide.popularKeywords.map((kw, idx) => (
                 <span key={kw}>
                   <Link
-                    href="/#studio"
+                    href={localizeHref('/#studio')}
                     className="hover:text-amber-400 hover:underline underline-offset-2"
                   >
                     {kw}
@@ -51,7 +51,7 @@ export function SeoGuideAndFaq() {
 
           <div className="mt-6">
             <Link
-              href="/faq"
+              href={localizeHref('/faq')}
               className="inline-flex items-center gap-2 text-sm font-medium text-amber-400 hover:text-amber-300 hover:underline underline-offset-4"
             >
               <span>{lang === 'hi' ? 'सभी सवाल-जवाब पढ़ें' : 'View Full FAQ & Guide'}</span>

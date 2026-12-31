@@ -7,7 +7,7 @@ import { useLanguage } from '@/components/LanguageProvider';
 import { SITE_CONFIG } from '@/lib/i18n';
 
 export function Navbar() {
-  const { t } = useLanguage();
+  const { t, localizeHref } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -15,7 +15,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
         {/* Zone 1: Single Brand Lockup with Emblem Logo */}
         <Link
-          href="/"
+          href={localizeHref('/')}
           className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-zinc-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded sm:text-xl"
         >
           <span
@@ -33,31 +33,31 @@ export function Navbar() {
           className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400"
         >
           <Link
-            href="/#countdown"
+            href={localizeHref('/#countdown')}
             className="hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
             {t.nav.countdown}
           </Link>
           <Link
-            href="/#studio"
+            href={localizeHref('/#studio')}
             className="hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
             {t.nav.cardMaker}
           </Link>
           <Link
-            href="/#studio"
+            href={localizeHref('/#studio')}
             className="hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
             {t.nav.wishes}
           </Link>
           <Link
-            href="/#world"
+            href={localizeHref('/#world')}
             className="hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
             {t.nav.world}
           </Link>
           <Link
-            href="/faq"
+            href={localizeHref('/faq')}
             className="hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
           >
             {t.nav.faq}
@@ -67,7 +67,7 @@ export function Navbar() {
         {/* Zone 3: Single Primary Action + Mobile Drawer Toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <Link
-            href="/#studio"
+            href={localizeHref('/#studio')}
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-400 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
           >
             {t.nav.cta}
@@ -88,23 +88,23 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-zinc-800 bg-[#09090B] px-4 py-4 md:hidden">
           <nav className="flex flex-col gap-3 text-sm font-medium text-zinc-300">
-            <Link href="/#countdown" onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
+            <Link href={localizeHref('/#countdown')} onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
               {t.nav.countdown}
             </Link>
-            <Link href="/#studio" onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
+            <Link href={localizeHref('/#studio')} onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
               {t.nav.cardMaker}
             </Link>
-            <Link href="/#studio" onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
+            <Link href={localizeHref('/#studio')} onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
               {t.nav.wishes}
             </Link>
-            <Link href="/#world" onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
+            <Link href={localizeHref('/#world')} onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
               {t.nav.world}
             </Link>
-            <Link href="/faq" onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
+            <Link href={localizeHref('/faq')} onClick={() => setMobileOpen(false)} className="py-2 hover:text-amber-400">
               {t.nav.faq}
             </Link>
             <Link
-              href="/#studio"
+              href={localizeHref('/#studio')}
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-zinc-950"
             >

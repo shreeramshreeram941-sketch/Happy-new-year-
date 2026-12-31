@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/components/LanguageProvider';
 
 export function CookieBanner() {
-  const { t } = useLanguage();
+  const { t, localizeHref } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function CookieBanner() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-zinc-300">
           {t.cookieBanner.message}{' '}
-          <Link href="/cookies" className="text-amber-400 underline underline-offset-2">
+          <Link href={localizeHref('/cookies')} className="text-amber-400 underline underline-offset-2">
             {t.cookieBanner.learnMore}
           </Link>
         </p>

@@ -6,7 +6,7 @@ import { useLanguage } from '@/components/LanguageProvider';
 import { SITE_CONFIG } from '@/lib/i18n';
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, localizeHref } = useLanguage();
 
   return (
     <footer className="border-t border-zinc-800 bg-[#09090B]">
@@ -14,7 +14,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link
-              href="/"
+              href={localizeHref('/')}
               className="inline-flex items-center gap-2.5 font-display text-xl font-bold text-zinc-50"
             >
               <span
@@ -31,6 +31,15 @@ export function Footer() {
             <p className="mt-3 text-xs text-zinc-500">
               www.happynewyear.pdftara.com · {SITE_CONFIG.contactEmail}
             </p>
+            <div className="mt-3 flex items-center gap-3 text-xs text-zinc-400">
+              <Link href="/en" className="hover:text-amber-400 hover:underline underline-offset-2">
+                English (/en)
+              </Link>
+              <span aria-hidden="true" className="text-zinc-600">·</span>
+              <Link href="/hi" className="hover:text-amber-400 hover:underline underline-offset-2">
+                हिन्दी (/hi)
+              </Link>
+            </div>
           </div>
 
           <div className="md:col-span-3">
@@ -39,22 +48,22 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2.5 text-sm text-zinc-300">
               <li>
-                <Link href="/#countdown" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/#countdown')} className="hover:text-amber-400 transition-colors">
                   {t.nav.countdown}
                 </Link>
               </li>
               <li>
-                <Link href="/#studio" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/#studio')} className="hover:text-amber-400 transition-colors">
                   {t.nav.cardMaker}
                 </Link>
               </li>
               <li>
-                <Link href="/#studio" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/#studio')} className="hover:text-amber-400 transition-colors">
                   {t.nav.wishes}
                 </Link>
               </li>
               <li>
-                <Link href="/#world" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/#world')} className="hover:text-amber-400 transition-colors">
                   {t.nav.world}
                 </Link>
               </li>
@@ -67,27 +76,27 @@ export function Footer() {
             </h3>
             <ul className="mt-3 grid grid-cols-2 gap-2.5 text-sm text-zinc-300">
               <li>
-                <Link href="/about" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/about')} className="hover:text-amber-400 transition-colors">
                   {t.footer.links.about}
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/faq')} className="hover:text-amber-400 transition-colors">
                   {t.footer.links.faq}
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/privacy-policy')} className="hover:text-amber-400 transition-colors">
                   {t.footer.links.privacy}
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/terms')} className="hover:text-amber-400 transition-colors">
                   {t.footer.links.terms}
                 </Link>
               </li>
               <li>
-                <Link href="/cookies" className="hover:text-amber-400 transition-colors">
+                <Link href={localizeHref('/cookies')} className="hover:text-amber-400 transition-colors">
                   {t.footer.links.cookies}
                 </Link>
               </li>

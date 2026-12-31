@@ -44,7 +44,7 @@ function PinterestCardPreview({
   };
 
   const pinterestHref = `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(
-    `${SITE_CONFIG.domain.replace(/\/$/, '')}/?template=${theme.id}`
+    `${SITE_CONFIG.domain.replace(/\/$/, '')}/${lang}?template=${theme.id}`
   )}&description=${encodeURIComponent(
     `${lang === 'hi' ? theme.pinterestTitleHi : theme.pinterestTitleEn} — ${
       lang === 'hi' ? theme.defaultWishHi : theme.defaultWishEn

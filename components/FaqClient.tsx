@@ -9,7 +9,7 @@ import { useLanguage } from '@/components/LanguageProvider';
 import { FAQ_ITEMS } from '@/lib/i18n';
 
 export function FaqClient() {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, localizeHref } = useLanguage();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -18,7 +18,7 @@ export function FaqClient() {
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-6">
           <Link
-            href="/"
+            href={localizeHref('/')}
             className="inline-flex items-center gap-2 text-xs font-medium text-amber-400 hover:text-amber-300"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

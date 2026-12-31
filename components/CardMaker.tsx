@@ -182,8 +182,7 @@ export function CardMaker({
     params.set('template', activeTheme.id);
     if (senderName.trim()) params.set('from', senderName.trim());
     if (recipientName.trim()) params.set('to', recipientName.trim());
-    params.set('lang', lang);
-    return `${SITE_CONFIG.domain.replace(/\/$/, '')}/?${params.toString()}`;
+    return `${SITE_CONFIG.domain.replace(/\/$/, '')}/${lang}?${params.toString()}`;
   };
 
   const shareUrl = buildShareUrl();
