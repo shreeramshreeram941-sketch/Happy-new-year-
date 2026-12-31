@@ -1,0 +1,6 @@
+{
+  "name": "Utsav 2027 — Happy New Year Wishes, Countdown & Card Maker",
+  "description": "Celebrate New Year 2027 in Hindi and English with a live countdown, personalized photo greeting card maker, romantic & family wishes, fireworks, and global celebrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
