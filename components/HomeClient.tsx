@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { HeroCountdown } from '@/components/HeroCountdown';
 import { AdSlot } from '@/components/AdSlot';
@@ -12,24 +12,40 @@ import { CookieBanner } from '@/components/CookieBanner';
 import { CardFormat } from '@/lib/cardRenderer';
 import { CARD_THEMES } from '@/lib/i18n';
 
-interface HomeClientProps {
-  initialTemplate?: string;
-  initialFrom?: string;
-  initialTo?: string;
+function subscribeSearch(callback: () => void) {
+  window.addEventListener('popstate', callback);
+  return () => window.removeEventListener('popstate', callback);
 }
 
-export function HomeClient({
-  initialTemplate = 'midnight-gold',
-  initialFrom = '',
-  initialTo = '',
-}: HomeClientProps) {
-  const validTemplate = CARD_THEMES.some((t) => t.id === initialTemplate)
-    ? initialTemplate
-    : 'midnight-gold';
+function getClientSearch() {
+  return window.location.search;
+}
+
+function getServerSearch() {
+  return '';
+}
+
+export function HomeClient() {
+  const searchStr = useSyncExternalStore(
+    subscribeSearch,
+    getClientSearch,
+    getServerSearch
+  );
+
+  const parsed = new URLSearchParams(searchStr);
+  const urlTemplate = parsed.get('template') || '';
+  const urlFrom = parsed.get('from') || '';
+  const urlTo = parsed.get('to') || '';
+
+  const validUrlTemplate = CARD_THEMES.some((t) => t.id === urlTemplate)
+    ? urlTemplate
+    : null;
 
   const [activeTab, setActiveTab] = useState<StudioTab>('cardMaker');
-  const [selectedThemeId, setSelectedThemeId] = useState<string>(validTemplate);
+  const [userThemeId, setUserThemeId] = useState<string | null>(null);
   const [selectedFormat, setSelectedFormat] = useState<CardFormat>('square');
+
+  const selectedThemeId = userThemeId ?? validUrlTemplate ?? 'midnight-gold';
 
   const handleOpenCardMaker = () => {
     setActiveTab('cardMaker');
@@ -49,14 +65,15 @@ export function HomeClient({
         <AdSlot slotId="above-new-year-studio" />
 
         <NewYearStudio
+          key={`${urlFrom}-${urlTo}`}
           activeTab={activeTab}
           onTabChange={setActiveTab}
           selectedThemeId={selectedThemeId}
-          onSelectThemeId={setSelectedThemeId}
+          onSelectThemeId={setUserThemeId}
           selectedFormat={selectedFormat}
           onSelectFormat={setSelectedFormat}
-          initialSender={initialFrom}
-          initialRecipient={initialTo}
+          initialSender={urlFrom}
+          initialRecipient={urlTo}
         />
 
         <WorldCelebrations />

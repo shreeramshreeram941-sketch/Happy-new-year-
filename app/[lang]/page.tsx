@@ -21,7 +21,7 @@ export async function generateMetadata({
     lang,
     subPath: '',
     titleEn: 'Happy New Year 2027 Wishes, Photo Card Maker & 10 Templates | PDFTara',
-    titleHi: 'नव वर्ष 2027 शुभकामनाएं, फोटो कार्ड मेकर व 10 एडिटेबल टेम्पलेट्स | PDFTara',
+    titleHi: 'नव वर्ष 2027 शुभकामनाएं, फोटो कार्ड मेकर व 10 टेम्पलेट्स | PDFTara',
     descriptionEn:
       'Create Happy New Year 2027 greeting cards with your name and photo from 10 editable templates. Get Hindi & English wishes, Shayari, live countdown & WhatsApp share.',
     descriptionHi:
@@ -31,22 +31,13 @@ export async function generateMetadata({
 
 export default async function LocalizedHomePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>;
-  searchParams: Promise<{ template?: string; from?: string; to?: string }>;
 }) {
   const { lang } = await params;
   if (!isSupportedLang(lang)) {
     notFound();
   }
 
-  const resolved = await searchParams;
-  return (
-    <HomeClient
-      initialTemplate={resolved?.template}
-      initialFrom={resolved?.from}
-      initialTo={resolved?.to}
-    />
-  );
+  return <HomeClient />;
 }

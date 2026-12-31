@@ -60,10 +60,18 @@ export interface FaqEntry {
   aHi: string;
 }
 
+function resolveSiteDomain(): string {
+  const candidate = process.env.NEXT_PUBLIC_SITE_URL;
+  if (candidate && /^https?:\/\/.+/.test(candidate) && !candidate.includes('MY_APP_URL')) {
+    return candidate.replace(/\/$/, '');
+  }
+  return 'https://www.happynewyear.pdftara.com';
+}
+
 export const SITE_CONFIG = {
   brandName: 'HappyNewYear · PDFTara',
   shortBrand: 'PDFTara 2027',
-  domain: process.env.APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://www.happynewyear.pdftara.com',
+  domain: resolveSiteDomain(),
   contactEmail: 'contact@pdftara.com',
   year: 2027,
 };

@@ -35,7 +35,7 @@ export function buildLocalizedMetadata({
   const hiUrl = getLocalizedUrl('hi', subPath);
 
   return {
-    title,
+    title: subPath === '' ? { absolute: title } : title,
     description,
     alternates: {
       canonical,
